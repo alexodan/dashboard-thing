@@ -1,0 +1,167 @@
+{
+  "logs_views": [
+    {
+      "id": 3703315,
+      "author": "mattb@getsquire.com",
+      "name": "POST-to-error anomaly (API abuse)",
+      "search": "source:cloudflare @http.method:POST @EdgeResponseStatus:[400 TO 499]",
+      "modified_at": 1756170780,
+      "options": {
+        "calculated_fields": [],
+        "extractions": [],
+        "formulas_and_functions": {
+          "search": {
+            "a": "source:cloudflare @http.method:POST @EdgeResponseStatus:[400 TO 499]"
+          },
+          "alias": {
+            "a": ""
+          },
+          "aggregationMetrics": {
+            "a": ["count"]
+          },
+          "aggregationMetricsSource": {
+            "a": ["base"]
+          },
+          "aggregationTypes": {
+            "a": ["count"]
+          },
+          "viz": "timeseries"
+        }
+      },
+      "facets": [],
+      "type": "logs",
+      "is_favorite": false,
+      "timerange": {
+        "interval": 900000
+      },
+      "page": "formulas_and_functions",
+      "tags": ["team:security-team"],
+      "integration_id": null,
+      "integration_short_name": null,
+      "index": "*"
+    },
+    {
+      "id": 3676054,
+      "author": "artur@getsquire.com",
+      "name": "LiteLLM",
+      "search": "source:litellm",
+      "modified_at": 1753987467,
+      "options": {
+        "stream": {
+          "columns": ["host", "service"],
+          "columnOverrides": {},
+          "messageDisplay": "inline",
+          "sort": "desc",
+          "showTimeline": true,
+          "showDateColumn": true,
+          "showMessageColumn": true,
+          "compositeQueryFilter": []
+        }
+      },
+      "facets": [],
+      "type": "logs",
+      "is_favorite": false,
+      "timerange": {
+        "interval": 900000
+      },
+      "page": "stream",
+      "tags": [],
+      "integration_id": null,
+      "integration_short_name": null,
+      "index": "*"
+    },
+    {
+      "id": 2814475,
+      "author": "artur@getsquire.com",
+      "name": "Requests to Extensions from ROCK",
+      "search": "service:squire-api @http.url:/v1/barber/*/extension @http.useragent:ROCK* status:ok ",
+      "modified_at": 1720831861,
+      "options": {
+        "formulas_and_functions": {
+          "search": {
+            "a": "service:squire-api @http.url:/v1/barber/*/extension @http.useragent:ROCK* status:ok "
+          },
+          "alias": {
+            "a": "Requests to Extensions from ROCK"
+          },
+          "aggregationMetrics": {
+            "a": ["count"]
+          },
+          "aggregationTypes": {
+            "a": ["count"]
+          },
+          "viz": "timeseries"
+        }
+      },
+      "facets": [],
+      "type": "logs",
+      "is_favorite": false,
+      "timerange": {
+        "interval": 1296000000
+      },
+      "page": "formulas_and_functions",
+      "tags": [],
+      "integration_id": null,
+      "integration_short_name": null,
+      "index": "*"
+    },
+    {
+      "id": 2814473,
+      "author": "artur@getsquire.com",
+      "name": "Calls to Extension Endpoint",
+      "search": "service:squire-api @http.url:/v1/barber/*/extension ",
+      "modified_at": 1720831601,
+      "options": {
+        "stream": {
+          "columns": ["host", "service"],
+          "columnOverrides": {},
+          "messageDisplay": "inline",
+          "sort": "desc",
+          "showTimeline": true,
+          "showDateColumn": true,
+          "showMessageColumn": true
+        }
+      },
+      "facets": [],
+      "type": "logs",
+      "is_favorite": false,
+      "timerange": {
+        "interval": 1296000000
+      },
+      "page": "stream",
+      "tags": [],
+      "integration_id": null,
+      "integration_short_name": null,
+      "index": "*"
+    },
+    {
+      "id": 1835312,
+      "author": "artur@getsquire.com",
+      "name": "NPS lambda logs",
+      "search": "service:nps",
+      "modified_at": 1717728770,
+      "options": {
+        "stream": {
+          "columns": ["env"],
+          "columnOverrides": {},
+          "messageDisplay": "inline",
+          "sort": "desc",
+          "showTimeline": true,
+          "showDateColumn": true,
+          "showMessageColumn": true
+        }
+      },
+      "facets": [],
+      "type": "logs",
+      "is_favorite": false,
+      "timerange": {
+        "interval": 604800000
+      },
+      "page": "stream",
+      "tags": [],
+      "integration_id": null,
+      "integration_short_name": null,
+      "index": "*"
+    }
+  ]
+}
